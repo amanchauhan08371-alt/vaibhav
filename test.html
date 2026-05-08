@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+    <!-- DATA BLOCK: EDIT YOUR INFO HERE -->
+    <script id="portfolio-data" type="text/yaml">
+        name: "Alex River"
+        role: "Full Stack Developer"
+        bio: "I build high-performance web applications and clean user interfaces."
+        links:
+          - { label: "GitHub", url: "#" }
+          - { label: "LinkedIn", url: "#" }
+        projects:
+          - name: "E-Commerce API"
+            desc: "A scalable backend built with Node.js and Redis."
+          - name: "Modern Dashboard"
+            desc: "React-based analytics tool with real-time charts."
+          - name: "Portfolio Template"
+            desc: "The very page you are looking at right now."
+    </script>
+
+    <div id="app" class="max-w-2xl mx-auto py-20 px-6">
+        <!-- Header -->
+        <header class="mb-12">
+            <h1 id="name" class="text-4xl font-bold tracking-tight"></h1>
+            <p id="role" class="text-xl text-blue-600 mt-2 font-medium"></p>
+            <p id="bio" class="mt-4 text-gray-600 leading-relaxed"></p>
+            <div id="links" class="flex gap-4 mt-6"></div>
+        </header>
+
+        <!-- Projects -->
+        <section>
+            <h2 class="text-xs uppercase tracking-widest font-bold text-gray-400 mb-6">Selected Projects</h2>
+            <div id="projects" class="space-y-8"></div>
+        </section>
+    </div>
+
+    <script>
+        const yamlText = document.getElementById('portfolio-data').textContent;
+        const data = jsyaml.load(yamlText);
+
+        // Inject Data
+        document.getElementById('name').textContent = data.name;
+        document.getElementById('role').textContent = data.role;
+        document.getElementById('bio').textContent = data.bio;
+
+        // Render Links
+        const linksContainer = document.getElementById('links');
+        data.links.forEach(link => {
+            linksContainer.innerHTML += `<a href="${link.url}" class="text-sm font-bold border-b-2 border-black hover:text-blue-600 transition">${link.label}</a>`;
+        });
+
+        // Render Projects
+        const projectContainer = document.getElementById('projects');
+        data.projects.forEach(p => {
+            projectContainer.innerHTML += `
+                <div>
+                    <h3 class="text-lg font-bold">${p.name}</h3>
+                    <p class="text-gray-600">${p.desc}</p>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
